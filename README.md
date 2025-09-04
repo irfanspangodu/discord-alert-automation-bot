@@ -41,6 +41,7 @@ A powerful Python-based automation bot that monitors offer links in Google Sheet
 ### 1. Clone and Setup
 
 ```bash
+git clone <repository-url>
 cd discord-alert-bot
 python3 -m venv venv
 source venv/bin/activate
