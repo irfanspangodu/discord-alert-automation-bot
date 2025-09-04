@@ -1,0 +1,33 @@
+[Unit]
+Description=Discord Alert Automation Bot
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/discord-alert-bot
+Environment=PATH=/home/ubuntu/discord-alert-bot/venv/bin
+ExecStart=/home/ubuntu/discord-alert-bot/venv/bin/python /home/ubuntu/discord-alert-bot/discord_bot.py
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=discord-alert-bot
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/home/ubuntu/discord-alert-bot
+
+# Resource limits
+LimitNOFILE=65536
+MemoryMax=1G
+CPUQuota=50%
+
+[Install]
+WantedBy=multi-user.target
